@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>芭蕾笔记 · 动作卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:#342623;font:300 16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}header,main{max-width:960px;margin:auto;padding:18px 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9c7bd;font-weight:650}header small{color:#7a514a}h1{font:clamp(2.7rem,8vw,5.6rem)/1 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,"PingFang SC",serif;letter-spacing:-.055em;margin:14px 0}h2{margin:0 0 12px;font-size:1.2rem}p{margin:8px 0}.hero{padding:26px 0}.tag{color:#84554a;font-size:.9rem}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.card{background:#fffdf8;border:1px solid #e1d3c9;border-radius:16px;padding:20px}.inset{background:#efe1d8;padding:12px 16px;border-radius:10px;margin-top:16px}button{font:inherit;color:inherit;border:1px solid #a97e73;background:transparent;padding:6px 14px;border-radius:24px;cursor:pointer}button[aria-pressed=true]{background:#763d3c;color:white;border-color:#763d3c}.drawing{margin:14px 0;background:#f4ebe3;border-radius:10px;padding:15px;display:flex;align-items:center;gap:16px}.drawing svg{flex:0 0 100px;width:100px}.example{margin-top:16px}dt{font-weight:700}dd{margin:0 0 12px;color:#634c46}@media(max-width:650px){.grid{grid-template-columns:1fr}header,main{padding-inline:16px}}
+h2,strong,dt .term-zh{font-weight:300}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style>
+<header><a href="index.html#move/tendu">返回擦地动作卡</a><small>动作库 / 擦地</small></header>
+<main><section class="hero"><span class="tag">扶把 · 腿部动作</span><h1>Battement tendu</h1><p><strong>擦地伸脚</strong>　<span class="tag">听音提示：巴特芒 · 唐迪（也写作通度）</span></p><div class="inset"><strong>怎么看出来</strong>　动作脚贴地滑出，伸到脚尖仍点地，再沿地面收回。</div></section>
+<div class="grid"><section class="card"><h2>同一个动作，换方向</h2><div id="directions" role="group" aria-label="方向"><button aria-pressed="false" data-dir="前">向前</button> <button aria-pressed="true" data-dir="旁">向旁</button> <button aria-pressed="false" data-dir="后">向后</button></div>
+<div class="drawing"><svg viewBox="0 0 100 100" role="img" aria-label="俯视方向示意"><path d="M42 15v70M10 50h80" stroke="#ab8b81" stroke-dasharray="3 4"/><circle cx="42" cy="50" r="5" fill="#342623"/><path id="route" d="M42 50H82m-9-6 9 6-9 6" fill="none" stroke="#763d3c" stroke-width="3" stroke-linecap="round"/></svg><div aria-live="polite"><strong id="direction">向旁擦地</strong><p class="tag">俯视路线 · 圆点代表起始位置</p></div></div>
+<p><strong>从五位出发</strong> → <span id="step">向身体侧方擦出</span> → <strong>脚尖点地</strong> → 沿原路线收回五位</p></section>
+<section class="card"><h2>容易和谁混</h2><dl><dt>Tendu · <span class="term-zh">唐迪 · 擦地</span></dt><dd>伸脚后，脚尖仍点地。</dd><dt>Dégagé · <span class="term-zh">代加热</span></dt><dd>擦出后，动作脚低低离地。</dd></dl><div class="inset">先看动作脚伸到最远时，脚尖和地面有没有接触。</div></section></div>
+<section class="card example"><h2>课堂组合示例</h2><p>前擦地 ×2 → 旁擦地 ×2 → 半蹲 ×1</p></section></main>
+<script>
+const directions = {前:['向身体前方擦出','M42 50V18m-6 9 6-9 6 9'],旁:['向身体侧方擦出','M42 50H82m-9-6 9 6-9 6'],后:['向身体后方擦出','M42 50v32m-6-9 6 9 6-9']};
+const buttons = document.querySelectorAll('[data-dir]');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const direction = button.dataset.dir;
+    const [step, route] = directions[direction];
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    document.querySelector('#direction').textContent = '向' + direction + '擦地';
+    document.querySelector('#step').textContent = step;
+    document.querySelector('#route').setAttribute('d', route);
+  });
+}
+</script></html>
